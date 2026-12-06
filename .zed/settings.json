@@ -1,0 +1,27 @@
+{
+    "file_types": {
+        "JSONC": ["settings.json", "keymap.json"]
+    },
+    "languages": {
+        "JSON": {
+            "format_on_save": "off"
+        },
+        "JSONC": {
+            "format_on_save": "off"
+        }
+    },
+    "lsp": {
+        "json-language-server": {
+            "settings": {
+                "json": {
+                    "schemas": [
+                        {
+                            "fileMatch": ["settings.json"],
+                            "url": "zed://schemas/settings"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

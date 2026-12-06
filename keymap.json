@@ -1,0 +1,145 @@
+[
+    {
+        "context": "vim_mode == insert",
+        "bindings": {
+            "ctrl-x ctrl-o": "editor::ShowCompletions",
+            "ctrl-x ctrl-a": "assistant::InlineAssist",
+            "ctrl-x ctrl-c": "editor::ShowEditPrediction"
+        }
+    },
+    {
+        "context": "ProjectPanel && not_editing",
+        "bindings": {
+            "s h": "workspace::ActivatePaneLeft"
+        }
+    },
+    {
+        "context": "Workspace",
+        "use_key_equivalents": true,
+        "bindings": {
+            "ctrl-w i": "terminal_panel::ToggleFocus",
+            "ctrl-w p": "agent::ToggleFocus",
+            "ctrl-w o": "project_panel::ToggleFocus"
+        }
+    },
+    {
+        "context": "(VimControl || (!Editor && !Terminal))",
+        "use_key_equivalents": true,
+        "bindings": {
+            "ctrl-w i": "terminal_panel::ToggleFocus",
+            "ctrl-w p": "agent::ToggleFocus",
+            "ctrl-w o": "project_panel::ToggleFocus"
+        }
+    },
+    {
+        "context": "VimControl && !menu",
+        "bindings": {
+            "g s": "outline::Toggle",
+            "g i": "editor::ToggleCodeActions",
+            "g d": "editor::OpenExcerpts",
+            "g c": ["editor::ToggleComments", { "advance_downwards": false }]
+        }
+    },
+    {
+        "context": "Editor && VimControl && !VimWaiting && !menu",
+        "bindings": {
+            "g l": "vim::SelectNext",
+            "g L": "vim::SelectPrevious",
+            "g a": "editor::SelectAllMatches",
+            "g shift-a": "editor::FindAllReferences",
+            "g f": "project_symbols::Toggle"
+        }
+    },
+    {
+        "context": "(Editor && VimControl && !VimWaiting && !menu) || (ProjectPanel && not_editing) || (OutlinePanel && not_editing) || (GitPanel && ChangesList) || EmptyPane || SharedScreen || MarkdownPreview",
+        "bindings": {
+            // Project navigation
+            "space p f": "file_finder::Toggle",
+            "space p s": "pane::DeploySearch",
+            "space p y": "project_symbols::Toggle",
+            "space p e": "diagnostics::Deploy",
+            "space p p": "projects::OpenRecent",
+            "space p o": "workspace::Open",
+            "space p t": "project_panel::ToggleFocus",
+            "space p l": "pane::RevealInProjectPanel",
+            "space p g": "git_panel::ToggleFocus",
+            "space p x": "task::Spawn"
+        }
+    },
+    {
+        "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
+        "bindings": {
+            // Key-bindings for normal & visual mode
+
+            // Open markdown preview
+            "space m p": "markdown::OpenPreview",
+            "space m P": "markdown::OpenPreviewToTheSide",
+            // Git
+            "space g h d": "editor::ToggleSelectedDiffHunks",
+            "space g h r": "git::Restore"
+        }
+    },
+    {
+        "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+        "bindings": {
+            // Key-bindings to work only in normal mode
+            "space e": "editor::Hover",
+
+            // Buffers
+            "s v": "pane::SplitRight",
+            "s s": "pane::SplitDown",
+            "s l": "workspace::ActivatePaneRight",
+            "s h": "workspace::ActivatePaneLeft",
+            "s k": "workspace::ActivatePaneUp",
+            "s j": "workspace::ActivatePaneDown",
+            "space h": "pane::ActivatePreviousItem",
+            "space l": "pane::ActivateNextItem",
+            "space c": "pane::CloseActiveItem",
+            "space f": "editor::Format",
+            "space m": "tab_switcher::Toggle",
+            "ctrl-w l": "workspace::ToggleRightDock",
+            "ctrl-w h": "workspace::ToggleLeftDock",
+            "ctrl-w j": "workspace::ToggleBottomDock",
+            "space b p": "pane::TogglePinTab",
+
+            // Error navigation
+            "[ e": "editor::GoToDiagnostic",
+            "] e": "editor::GoToPreviousDiagnostic",
+
+            // Git
+            "[ g": "editor::GoToHunk",
+            "] g": "editor::GoToPreviousHunk"
+        }
+    },
+    {
+        "context": "Terminal",
+        "use_key_equivalents": true,
+        "bindings": {
+            "ctrl-w k": "terminal_panel::ToggleFocus"
+        }
+    },
+    {
+        "context": "EmptyPane || SharedScreen",
+        "bindings": {
+            "ctrl-w l": "workspace::ToggleRightDock"
+        }
+    },
+    {
+        "context": "Editor && vim_mode == visual && !VimWaiting && !menu",
+        "bindings": {
+            "g c": "editor::ToggleComments"
+        }
+    },
+    {
+        "context": "Editor && vim_mode == insert",
+        "bindings": {
+            "j k": "vim::NormalBefore"
+        }
+    },
+    {
+        "context": "Editor && jupyter",
+        "bindings": {
+            "ctrl-shift-k": "repl::ClearOutputs"
+        }
+    }
+]
